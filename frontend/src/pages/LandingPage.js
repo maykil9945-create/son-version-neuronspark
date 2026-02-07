@@ -283,64 +283,77 @@ export default function LandingPage() {
               Seni çok iyi anlıyoruz
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              YKS Hazırlık Süreci Gerçekten Zor
+              YKS Hazırlık Süreci <span className="text-red-600">Gerçekten Zor</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Binlerce öğrenci her gün aynı zorluklarla karşılaşıyor. Sen yalnız değilsin.
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+              Binlerce öğrenci her gün aynı zorluklarla karşılaşıyor. <span className="font-semibold text-gray-900">Sen yalnız değilsin.</span>
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <Card className="border-2 border-red-100 hover:border-red-200 transition-colors">
+          <div className="grid md:grid-cols-3 gap-8 mb-16">
+            <Card className="border-2 border-red-100 hover:border-red-200 transition-all duration-300 hover:shadow-xl group">
               <CardContent className="pt-8 pb-6 px-6">
-                <div className="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center mb-6">
-                  <Clock className="w-7 h-7 text-red-600" />
+                <div className="w-14 h-14 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                  <Clock className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   Zaman Yönetimi Sorunu
                 </h3>
                 <p className="text-gray-600 leading-relaxed">
                   "Hangi konuya ne kadar süre ayırmalıyım? Tüm konuları yetiştirebilecek miyim?" 
-                  Sürekli bu soruları sorup zaman kaybediyorsun.
+                  Sürekli bu soruları sorup <span className="font-semibold text-red-600">zaman kaybediyorsun</span>.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="border-2 border-orange-100 hover:border-orange-200 transition-colors">
+            <Card className="border-2 border-orange-100 hover:border-orange-200 transition-all duration-300 hover:shadow-xl group">
               <CardContent className="pt-8 pb-6 px-6">
-                <div className="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mb-6">
-                  <Brain className="w-7 h-7 text-orange-600" />
+                <div className="w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                  <Brain className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   Motivasyon Kaybı
                 </h3>
                 <p className="text-gray-600 leading-relaxed">
                   Evde tek başına çalışmak, özellikle zorlandığın zamanlarda motivasyonunu kırıyor. 
-                  Pes etmek istiyorsun.
+                  <span className="font-semibold text-orange-600"> Pes etmek istiyorsun</span>.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="border-2 border-yellow-100 hover:border-yellow-200 transition-colors">
+            <Card className="border-2 border-yellow-100 hover:border-yellow-200 transition-all duration-300 hover:shadow-xl group">
               <CardContent className="pt-8 pb-6 px-6">
-                <div className="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center mb-6">
-                  <Target className="w-7 h-7 text-yellow-600" />
+                <div className="w-14 h-14 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                  <Target className="w-7 h-7 text-white" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   Plansız Çalışma
                 </h3>
                 <p className="text-gray-600 leading-relaxed">
                   Günlük plan yapmadan, rastgele çalışıyorsun. İlerlediğini hissetmiyorsun, 
-                  bu da seni daha da strese sokuyor.
+                  bu da seni <span className="font-semibold text-yellow-600">daha da strese sokuyor</span>.
                 </p>
               </CardContent>
             </Card>
           </div>
 
-          <div className="text-center">
-            <p className="text-2xl font-semibold text-gray-700 mb-6">
-              Artık bu sorunların bir çözümü var 👇
-            </p>
+          <div className="text-center bg-gradient-to-br from-red-50 to-orange-50 rounded-3xl p-12 border-2 border-red-100">
+            <div className="max-w-2xl mx-auto">
+              <div className="flex items-center justify-center mb-6">
+                <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center">
+                  <Heart className="w-8 h-8 text-white" />
+                </div>
+              </div>
+              <h3 className="text-3xl font-bold text-gray-900 mb-4">
+                Artık bu sorunların bir <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600">çözümü var</span>
+              </h3>
+              <p className="text-xl text-gray-700 mb-6">
+                Neuron Spark, YKS hazırlık sürecini kolaylaştırmak için tasarlandı
+              </p>
+              <div className="flex items-center justify-center">
+                <ArrowRight className="w-8 h-8 text-green-600 animate-bounce" style={{ animationDuration: '1.5s' }} />
+              </div>
+            </div>
           </div>
         </div>
       </section>
