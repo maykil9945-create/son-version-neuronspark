@@ -180,13 +180,13 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-20 pb-32 px-4 sm:px-6 lg:px-8" data-testid="hero-section">
         {/* Background decorations */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-indigo-100/40 to-purple-100/40 rounded-full blur-3xl -z-10"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-blue-100/40 to-cyan-100/40 rounded-full blur-3xl -z-10"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-indigo-100/40 to-purple-100/40 rounded-full blur-3xl -z-10 animate-pulse"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-blue-100/40 to-cyan-100/40 rounded-full blur-3xl -z-10 animate-pulse" style={{ animationDelay: '1s' }}></div>
         
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-4xl mx-auto">
             {/* Badge */}
-            <Badge className="mb-6 px-4 py-2 text-sm bg-indigo-100 text-indigo-700 hover:bg-indigo-200 border-0" data-testid="hero-badge">
+            <Badge className="mb-6 px-4 py-2 text-sm bg-indigo-100 text-indigo-700 hover:bg-indigo-200 border-0 animate-bounce" data-testid="hero-badge" style={{ animationDuration: '2s' }}>
               <Sparkles className="w-4 h-4 mr-2" />
               YKS'ye hazırlananlar için özel platform
             </Badge>
@@ -198,7 +198,7 @@ export default function LandingPage() {
             >
               YKS Stresinden Kurtul,
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 animate-gradient">
                 Hedefe Odaklan
               </span>
             </h1>
@@ -216,7 +216,7 @@ export default function LandingPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
               <Button
                 size="lg"
-                className="group w-full sm:w-auto text-lg px-10 py-7 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 font-semibold"
+                className="group w-full sm:w-auto text-lg px-10 py-7 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 font-semibold hover:scale-105"
                 onClick={() => navigate("/register")}
                 data-testid="btn-register"
               >
@@ -228,7 +228,7 @@ export default function LandingPage() {
               <Button
                 size="lg"
                 variant="outline"
-                className="group w-full sm:w-auto text-lg px-10 py-7 border-2 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-all duration-300 font-semibold"
+                className="group w-full sm:w-auto text-lg px-10 py-7 border-2 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-all duration-300 font-semibold hover:scale-105"
                 onClick={() => navigate("/login")}
                 data-testid="btn-login"
               >
