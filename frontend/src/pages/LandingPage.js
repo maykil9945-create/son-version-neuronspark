@@ -601,7 +601,7 @@ export default function LandingPage() {
               </p>
               <Button 
                 size="lg"
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold px-8 py-6 text-lg shadow-lg"
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:scale-105 transition-all duration-300"
                 onClick={() => navigate("/register")}
                 data-testid="btn-benefits-cta"
               >
@@ -614,7 +614,7 @@ export default function LandingPage() {
                 {benefits.map((benefit, index) => (
                   <div 
                     key={index}
-                    className="flex items-center p-5 bg-white rounded-2xl border-2 border-gray-200 hover:border-purple-200 hover:shadow-lg transition-all duration-300"
+                    className="flex items-center p-5 bg-white rounded-2xl border-2 border-gray-200 hover:border-purple-200 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
                   >
                     <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
                       <CheckCircle2 className="w-6 h-6 text-white" />
@@ -624,6 +624,138 @@ export default function LandingPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white" data-testid="comparison-section">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 px-4 py-2 text-sm bg-indigo-100 text-indigo-700 border-0">
+              <TrendingUp className="w-4 h-4 mr-2" />
+              Fark nerede?
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Geleneksel Yöntem vs Neuron Spark
+            </h2>
+            <p className="text-xl text-gray-600">
+              Neden binlerce öğrenci Neuron Spark'ı tercih ediyor?
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* Without Neuron Spark */}
+            <Card className="border-2 border-red-200 bg-red-50/30">
+              <CardContent className="pt-8 pb-6 px-6">
+                <div className="text-center mb-6">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+                    <span className="text-3xl">😰</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Geleneksel Yöntem
+                  </h3>
+                  <p className="text-sm text-gray-600">Neuron Spark olmadan</p>
+                </div>
+                <div className="space-y-4">
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-red-200">
+                    <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <span className="text-white text-xs font-bold">✕</span>
+                    </div>
+                    <span className="text-gray-700">Her gün "Ne çalışmalıyım?" diye stres yaşamak</span>
+                  </div>
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-red-200">
+                    <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <span className="text-white text-xs font-bold">✕</span>
+                    </div>
+                    <span className="text-gray-700">Motivasyon kaybı ve yalnızlık hissi</span>
+                  </div>
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-red-200">
+                    <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <span className="text-white text-xs font-bold">✕</span>
+                    </div>
+                    <span className="text-gray-700">Hangi konuda geri kaldığını bilememek</span>
+                  </div>
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-red-200">
+                    <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <span className="text-white text-xs font-bold">✕</span>
+                    </div>
+                    <span className="text-gray-700">Plansız, rastgele çalışma</span>
+                  </div>
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-red-200">
+                    <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <span className="text-white text-xs font-bold">✕</span>
+                    </div>
+                    <span className="text-gray-700">Sürekli zaman kaybı ve verimsize çalışma</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* With Neuron Spark */}
+            <Card className="border-2 border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 relative overflow-hidden">
+              <div className="absolute top-4 right-4">
+                <Badge className="bg-green-600 text-white hover:bg-green-700 border-0">
+                  <Star className="w-3 h-3 mr-1" />
+                  Önerilen
+                </Badge>
+              </div>
+              <CardContent className="pt-8 pb-6 px-6">
+                <div className="text-center mb-6">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                    <span className="text-3xl">🚀</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Neuron Spark ile
+                  </h3>
+                  <p className="text-sm text-gray-600">Akıllı, organize, başarılı</p>
+                </div>
+                <div className="space-y-4">
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-green-200 shadow-sm">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-white" />
+                    </div>
+                    <span className="text-gray-700 font-medium">Otomatik oluşan kişisel çalışma programı</span>
+                  </div>
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-green-200 shadow-sm">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-white" />
+                    </div>
+                    <span className="text-gray-700 font-medium">Arkadaşlarınla online odalarda çalışma</span>
+                  </div>
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-green-200 shadow-sm">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-white" />
+                    </div>
+                    <span className="text-gray-700 font-medium">Detaylı ilerleme takibi ve görselleştirme</span>
+                  </div>
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-green-200 shadow-sm">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-white" />
+                    </div>
+                    <span className="text-gray-700 font-medium">Günlük hedefler ve net yol haritası</span>
+                  </div>
+                  <div className="flex items-start p-4 bg-white rounded-xl border border-green-200 shadow-sm">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-white" />
+                    </div>
+                    <span className="text-gray-700 font-medium">Maksimum verim ve düzenli çalışma</span>
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <Button
+                    className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold shadow-lg hover:scale-105 transition-all duration-300"
+                    size="lg"
+                    onClick={() => navigate("/register")}
+                    data-testid="btn-comparison-cta"
+                  >
+                    <UserPlus className="mr-2 h-5 w-5" />
+                    Hemen Ücretsiz Başla
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
