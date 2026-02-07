@@ -108,6 +108,33 @@ export default function LandingPage() {
     }
   ];
 
+  const faqs = [
+    {
+      question: "Neuron Spark gerçekten ücretsiz mi?",
+      answer: "Evet, %100 ücretsiz! Kredi kartı bilgisi gerektirmeden hemen başlayabilirsin. Hiçbir ücret ödemene gerek yok."
+    },
+    {
+      question: "Nasıl çalışma programı oluşturuyorsunuz?",
+      answer: "Hedef puanını, mevcut seviyeni ve sınav tarihini alıyoruz. Ardından akıllı algoritmamız senin için en verimli günlük çalışma programını oluşturuyor. Her konuya ne kadar zaman ayırman gerektiğini otomatik hesaplıyor."
+    },
+    {
+      question: "Online çalışma odaları nasıl çalışıyor?",
+      answer: "İstediğin bir odaya katılabilir veya kendi odanı oluşturabilirsin. Odadaki herkes Pomodoro zamanlayıcı ile senkronize çalışıyor. Anlık mesajlaşma ile soru sorabilir, motivasyon paylaşabilirsin."
+    },
+    {
+      question: "Mobil cihazlardan kullanabilir miyim?",
+      answer: "Evet! Neuron Spark tüm cihazlarda sorunsuz çalışıyor. Bilgisayar, tablet veya telefondan istediğin yerden erişebilirsin."
+    },
+    {
+      question: "Program ne kadar sürede hazırlanıyor?",
+      answer: "Kayıt olduktan hemen sonra 2-3 dakika içinde kişisel çalışma programın hazır! Hedeflerini gir, programını al ve hemen çalışmaya başla."
+    },
+    {
+      question: "İstediğim zaman değişiklik yapabilir miyim?",
+      answer: "Kesinlikle! İstediğin zaman hedeflerini güncelleyebilir, konuları değiştirebilir, çalışma sürelerini ayarlayabilirsin. Tamamen senin kontrolünde."
+    }
+  ];
+
   const stats = [
     { value: "10,000+", label: "Aktif Öğrenci" },
     { value: "50,000+", label: "Tamamlanan Çalışma Saati" },
