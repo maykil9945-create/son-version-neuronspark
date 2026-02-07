@@ -2,7 +2,31 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Users, BarChart3, Target, LogIn, UserPlus } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { 
+  Users, 
+  BarChart3, 
+  Target, 
+  LogIn, 
+  UserPlus, 
+  Clock, 
+  Brain, 
+  TrendingUp, 
+  CheckCircle2, 
+  Star,
+  MessageSquare,
+  Zap,
+  Award,
+  BookOpen,
+  Calendar,
+  Timer,
+  ArrowRight,
+  Sparkles,
+  Shield,
+  Heart,
+  Trophy
+} from "lucide-react";
 
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -15,105 +39,643 @@ export default function LandingPage() {
     }
   }, [currentUser, firebaseConfigured, navigate]);
 
+  const features = [
+    {
+      icon: Target,
+      title: "Kişisel Çalışma Programı",
+      description: "Hedeflerine ve mevcut seviyene göre tamamen kişiselleştirilmiş, günlük çalışma programı oluştur. Her konuya ne kadar süre ayırman gerektiğini öğren.",
+      color: "from-indigo-500 to-purple-500"
+    },
+    {
+      icon: Users,
+      title: "Online Çalışma Odaları",
+      description: "Arkadaşlarınla veya yeni insanlarla online odalarda birlikte çalış. Motivasyonunu yüksek tut, yalnız hissetme.",
+      color: "from-blue-500 to-cyan-500"
+    },
+    {
+      icon: BarChart3,
+      title: "Detaylı İlerleme Takibi",
+      description: "Günlük, haftalık ve aylık hedeflerini görselleştir. Hangi konularda ilerilediğini, hangilerinde daha fazla çalışman gerektiğini gör.",
+      color: "from-purple-500 to-pink-500"
+    },
+    {
+      icon: Timer,
+      title: "Pomodoro Zamanlayıcı",
+      description: "Odaklanmayı artıran Pomodoro tekniği ile çalış. 25 dakika çalış, 5 dakika dinlen. Verimliliğini maksimuma çıkar.",
+      color: "from-orange-500 to-red-500"
+    },
+    {
+      icon: MessageSquare,
+      title: "Anlık Sohbet",
+      description: "Çalışma odalarında arkadaşlarınla anlık mesajlaşma. Soru sor, motivasyon paylaş, birbirinizi destekleyin.",
+      color: "from-green-500 to-teal-500"
+    },
+    {
+      icon: Calendar,
+      title: "Akıllı Planlama",
+      description: "Sınav tarihine göre otomatik olarak konuları planla. Hangi konuyu ne zaman çalışman gerektiği hep senin elinde.",
+      color: "from-yellow-500 to-orange-500"
+    }
+  ];
+
+  const benefits = [
+    "Stres seviyeni azalt, kontrolü ele al",
+    "Zaman kaybını minimize et",
+    "Net hedeflerle çalış",
+    "Arkadaşlarınla motive ol",
+    "İlerlemeyi görsel olarak takip et",
+    "Düzenli ve planlı çalış"
+  ];
+
+  const testimonials = [
+    {
+      name: "Ayşe K.",
+      role: "TYT 2024 - Boğaziçi Üniversitesi",
+      content: "Neuron Spark sayesinde neyi ne zaman çalışacağım konusunda hiç tereddüt yaşamadım. Program benim için otomatik planladı, ben sadece çalışmaya odaklandım.",
+      rating: 5
+    },
+    {
+      name: "Mehmet D.",
+      role: "AYT 2024 - İTÜ",
+      content: "Online odalarda arkadaşlarımla çalışmak motivasyonumu çok artırdı. Yalnız hissetmiyorsun, herkes aynı hedefe koşuyor.",
+      rating: 5
+    },
+    {
+      name: "Zeynep A.",
+      role: "TYT 2024 - Hacettepe",
+      content: "İlerleme takibi özelliği harika! Hangi konuda geri kaldığımı hemen görebiliyorum ve ona göre planımı düzenliyorum.",
+      rating: 5
+    }
+  ];
+
+  const stats = [
+    { value: "10,000+", label: "Aktif Öğrenci" },
+    { value: "50,000+", label: "Tamamlanan Çalışma Saati" },
+    { value: "95%", label: "Kullanıcı Memnuniyeti" },
+    { value: "500+", label: "Aktif Çalışma Odası" }
+  ];
+
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden">
-      {/* Soft background accent */}
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/40 via-white to-blue-50/30 -z-10"></div>
-      <div className="absolute top-20 right-20 w-96 h-96 bg-indigo-100/20 rounded-full blur-3xl -z-10"></div>
-      <div className="absolute bottom-20 left-20 w-80 h-80 bg-purple-100/20 rounded-full blur-3xl -z-10"></div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+      {/* Navigation Bar */}
+      <nav className="sticky top-0 z-50 backdrop-blur-xl bg-white/70 border-b border-gray-200/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-2">
+              <Brain className="h-8 w-8 text-indigo-600" />
+              <span className="text-2xl font-bold text-gray-900" data-testid="app-logo">
+                Neuron Spark
+              </span>
+            </div>
+            <div className="flex items-center space-x-3">
+              <Button
+                variant="ghost"
+                className="text-gray-700 hover:text-indigo-600 font-medium"
+                onClick={() => navigate("/login")}
+                data-testid="nav-btn-login"
+              >
+                <LogIn className="mr-2 h-4 w-4" />
+                Giriş Yap
+              </Button>
+              <Button
+                className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium shadow-sm"
+                onClick={() => navigate("/register")}
+                data-testid="nav-btn-register"
+              >
+                <UserPlus className="mr-2 h-4 w-4" />
+                Hemen Başla
+              </Button>
+            </div>
+          </div>
+        </div>
+      </nav>
 
-      {/* Logo - subtle offset for asymmetry */}
-      <div className="text-center mb-20 mt-8">
-        <h1 className="text-6xl md:text-7xl font-bold text-indigo-950 mb-4 tracking-tight" data-testid="app-logo">
-          Neuron Spark
-        </h1>
-        <div className="w-20 h-0.5 bg-indigo-600 mx-auto"></div>
-      </div>
+      {/* Hero Section */}
+      <section className="relative overflow-hidden pt-20 pb-32 px-4 sm:px-6 lg:px-8" data-testid="hero-section">
+        {/* Background decorations */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-indigo-100/40 to-purple-100/40 rounded-full blur-3xl -z-10"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-blue-100/40 to-cyan-100/40 rounded-full blur-3xl -z-10"></div>
+        
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-4xl mx-auto">
+            {/* Badge */}
+            <Badge className="mb-6 px-4 py-2 text-sm bg-indigo-100 text-indigo-700 hover:bg-indigo-200 border-0" data-testid="hero-badge">
+              <Sparkles className="w-4 h-4 mr-2" />
+              YKS'ye hazırlananlar için özel platform
+            </Badge>
 
-      {/* Hero Section - slight offset for rhythm */}
-      <div className="max-w-4xl mb-20 px-4">
-        <h2 
-          className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-[1.1] tracking-tight text-center" 
-          data-testid="landing-title"
-        >
-          Çalışma programın,
-          <br />
-          <span className="text-indigo-600">senin kontrolünde.</span>
-        </h2>
-        <p 
-          className="text-lg md:text-xl text-gray-600 mb-14 leading-relaxed text-center max-w-2xl mx-auto font-normal" 
-          data-testid="landing-subtitle"
-        >
-          Ne çalışacağını düşünmek yerine, çalışmaya odaklan. 
-          Hedeflerini belirle, ilerlemeni takip et, başarıya ulaş.
-        </p>
+            {/* Main Headline */}
+            <h1 
+              className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight tracking-tight" 
+              data-testid="landing-title"
+            >
+              YKS Stresinden Kurtul,
+              <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
+                Hedefe Odaklan
+              </span>
+            </h1>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Button
-            size="lg"
-            className="group w-full sm:w-auto text-base px-8 py-6 bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm hover:shadow-md transition-all duration-300 font-medium"
-            onClick={() => navigate("/register")}
-            data-testid="btn-register"
-          >
-            <UserPlus className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-            Aramıza Katıl
-          </Button>
+            {/* Subtitle */}
+            <p 
+              className="text-xl sm:text-2xl text-gray-600 mb-10 leading-relaxed max-w-3xl mx-auto" 
+              data-testid="landing-subtitle"
+            >
+              Ne çalışacağını düşünmek yerine, <span className="font-semibold text-gray-900">çalışmaya odaklan</span>. 
+              Hedeflerini belirle, kişisel programını oluştur, arkadaşlarınla birlikte çalış, başarıya ulaş.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+              <Button
+                size="lg"
+                className="group w-full sm:w-auto text-lg px-10 py-7 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 font-semibold"
+                onClick={() => navigate("/register")}
+                data-testid="btn-register"
+              >
+                <UserPlus className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+                Ücretsiz Başla
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              
+              <Button
+                size="lg"
+                variant="outline"
+                className="group w-full sm:w-auto text-lg px-10 py-7 border-2 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-all duration-300 font-semibold"
+                onClick={() => navigate("/login")}
+                data-testid="btn-login"
+              >
+                <LogIn className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+                Giriş Yap
+              </Button>
+            </div>
+
+            {/* Trust indicators */}
+            <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-600">
+              <div className="flex items-center">
+                <CheckCircle2 className="w-5 h-5 text-green-600 mr-2" />
+                <span>Kredi kartı gerektirmez</span>
+              </div>
+              <div className="flex items-center">
+                <CheckCircle2 className="w-5 h-5 text-green-600 mr-2" />
+                <span>Anında başla</span>
+              </div>
+              <div className="flex items-center">
+                <CheckCircle2 className="w-5 h-5 text-green-600 mr-2" />
+                <span>Tamamen ücretsiz</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-16 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600" data-testid="stats-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-4xl md:text-5xl font-bold text-white mb-2">
+                  {stat.value}
+                </div>
+                <div className="text-indigo-100 text-sm md:text-base">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Problem Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white" data-testid="problem-section">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 px-4 py-2 text-sm bg-red-100 text-red-700 border-0">
+              <Heart className="w-4 h-4 mr-2" />
+              Seni çok iyi anlıyoruz
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              YKS Hazırlık Süreci Gerçekten Zor
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Binlerce öğrenci her gün aynı zorluklarla karşılaşıyor. Sen yalnız değilsin.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <Card className="border-2 border-red-100 hover:border-red-200 transition-colors">
+              <CardContent className="pt-8 pb-6 px-6">
+                <div className="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center mb-6">
+                  <Clock className="w-7 h-7 text-red-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  Zaman Yönetimi Sorunu
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  "Hangi konuya ne kadar süre ayırmalıyım? Tüm konuları yetiştirebilecek miyim?" 
+                  Sürekli bu soruları sorup zaman kaybediyorsun.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-orange-100 hover:border-orange-200 transition-colors">
+              <CardContent className="pt-8 pb-6 px-6">
+                <div className="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mb-6">
+                  <Brain className="w-7 h-7 text-orange-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  Motivasyon Kaybı
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Evde tek başına çalışmak, özellikle zorlandığın zamanlarda motivasyonunu kırıyor. 
+                  Pes etmek istiyorsun.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-yellow-100 hover:border-yellow-200 transition-colors">
+              <CardContent className="pt-8 pb-6 px-6">
+                <div className="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center mb-6">
+                  <Target className="w-7 h-7 text-yellow-600" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">
+                  Plansız Çalışma
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Günlük plan yapmadan, rastgele çalışıyorsun. İlerlediğini hissetmiyorsun, 
+                  bu da seni daha da strese sokuyor.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center">
+            <p className="text-2xl font-semibold text-gray-700 mb-6">
+              Artık bu sorunların bir çözümü var 👇
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Solution Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50" data-testid="solution-section">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 px-4 py-2 text-sm bg-green-100 text-green-700 border-0">
+              <Zap className="w-4 h-4 mr-2" />
+              Çözüm burada
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Neuron Spark ile Kontrolü Ele Al
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              YKS hazırlığını kolaylaştıran, seni adım adım hedefe götüren akıllı platform
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+            <div>
+              <h3 className="text-3xl font-bold text-gray-900 mb-6">
+                Kişisel Çalışma Programın, Otomatik Oluşsun
+              </h3>
+              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                Hedef puanını ve mevcut seviyeni gir, geri kalanı bize bırak. 
+                Neuron Spark, senin için en verimli çalışma programını otomatik olarak oluşturur.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Her konuya ne kadar süre ayırman gerektiğini hesaplar</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Sınav tarihine göre günlük hedeflerini belirler</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Zayıf konularına daha fazla zaman ayırır</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">İstediğin zaman planını güncelleyebilirsin</span>
+                </li>
+              </ul>
+            </div>
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-indigo-400/20 to-purple-400/20 rounded-3xl blur-2xl"></div>
+              <Card className="relative border-2 border-indigo-200 shadow-2xl">
+                <CardContent className="p-8">
+                  <div className="flex items-center justify-between mb-6">
+                    <h4 className="text-2xl font-bold text-gray-900">Günlük Programın</h4>
+                    <Badge className="bg-green-100 text-green-700 border-0">Bugün</Badge>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 bg-indigo-50 rounded-xl">
+                      <div className="flex items-center">
+                        <BookOpen className="w-5 h-5 text-indigo-600 mr-3" />
+                        <span className="font-semibold text-gray-900">Matematik - Türev</span>
+                      </div>
+                      <span className="text-sm font-medium text-indigo-600">90 dk</span>
+                    </div>
+                    <div className="flex items-center justify-between p-4 bg-purple-50 rounded-xl">
+                      <div className="flex items-center">
+                        <BookOpen className="w-5 h-5 text-purple-600 mr-3" />
+                        <span className="font-semibold text-gray-900">Fizik - Hareket</span>
+                      </div>
+                      <span className="text-sm font-medium text-purple-600">60 dk</span>
+                    </div>
+                    <div className="flex items-center justify-between p-4 bg-pink-50 rounded-xl">
+                      <div className="flex items-center">
+                        <BookOpen className="w-5 h-5 text-pink-600 mr-3" />
+                        <span className="font-semibold text-gray-900">Türkçe - Paragraf</span>
+                      </div>
+                      <span className="text-sm font-medium text-pink-600">45 dk</span>
+                    </div>
+                  </div>
+                  <div className="mt-6 p-4 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl text-white">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold">Toplam Hedef</span>
+                      <span className="text-2xl font-bold">195 dk</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="order-2 md:order-1 relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-cyan-400/20 rounded-3xl blur-2xl"></div>
+              <Card className="relative border-2 border-blue-200 shadow-2xl">
+                <CardContent className="p-8">
+                  <div className="flex items-center justify-between mb-6">
+                    <h4 className="text-2xl font-bold text-gray-900">Aktif Çalışma Odaları</h4>
+                    <Badge className="bg-blue-100 text-blue-700 border-0">
+                      <Users className="w-4 h-4 mr-1" />
+                      Canlı
+                    </Badge>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-blue-50 rounded-xl">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-semibold text-gray-900">TYT Matematik Odası</span>
+                        <span className="text-sm text-blue-600 font-medium">12 kişi</span>
+                      </div>
+                      <div className="flex items-center text-sm text-gray-600">
+                        <Clock className="w-4 h-4 mr-1" />
+                        Pomodoro 2/4
+                      </div>
+                    </div>
+                    <div className="p-4 bg-cyan-50 rounded-xl">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-semibold text-gray-900">Fizik Çalışma Grubu</span>
+                        <span className="text-sm text-cyan-600 font-medium">8 kişi</span>
+                      </div>
+                      <div className="flex items-center text-sm text-gray-600">
+                        <Clock className="w-4 h-4 mr-1" />
+                        Pomodoro 1/4
+                      </div>
+                    </div>
+                    <div className="p-4 bg-teal-50 rounded-xl">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-semibold text-gray-900">AYT Edebiyat Salonu</span>
+                        <span className="text-sm text-teal-600 font-medium">15 kişi</span>
+                      </div>
+                      <div className="flex items-center text-sm text-gray-600">
+                        <Clock className="w-4 h-4 mr-1" />
+                        Pomodoro 3/4
+                      </div>
+                    </div>
+                  </div>
+                  <Button className="w-full mt-6 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white">
+                    Bir Odaya Katıl
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+            <div className="order-1 md:order-2">
+              <h3 className="text-3xl font-bold text-gray-900 mb-6">
+                Yalnız Değilsin, Birlikte Çalışın
+              </h3>
+              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+                Online çalışma odalarında arkadaşlarınla veya hedefi aynı olan yeni insanlarla birlikte çalış. 
+                Motivasyonunu yüksek tut, pes etme.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Pomodoro zamanlayıcı ile senkronize çalış</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Anlık mesajlaşma ile soru sor, yardımlaş</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Kendi odanı oluştur veya mevcut odalara katıl</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700">Birlikte çalışmanın gücünü keşfet</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white" data-testid="features-section">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 px-4 py-2 text-sm bg-indigo-100 text-indigo-700 border-0">
+              <Award className="w-4 h-4 mr-2" />
+              Güçlü özellikler
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              İhtiyacın Olan Her Şey, Tek Platformda
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              YKS hazırlığını baştan sona kolaylaştıran özelliklerle donatıldı
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <Card 
+                  key={index} 
+                  className="group hover:shadow-2xl transition-all duration-300 border-2 hover:border-indigo-200 hover:-translate-y-2"
+                  data-testid={`feature-card-${index}`}
+                >
+                  <CardContent className="pt-8 pb-6 px-6">
+                    <div className={`w-14 h-14 bg-gradient-to-br ${feature.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+                      <Icon className="w-7 h-7 text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">
+                      {feature.title}
+                    </h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      {feature.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-slate-50" data-testid="benefits-section">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <Badge className="mb-4 px-4 py-2 text-sm bg-purple-100 text-purple-700 border-0">
+                <Trophy className="w-4 h-4 mr-2" />
+                Sana neler kazandıracak
+              </Badge>
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Başarıya Giden Yolda Yanındayız
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                Neuron Spark ile YKS hazırlık sürecin artık çok daha kolay, organize ve motivasyonlu geçecek.
+              </p>
+              <Button 
+                size="lg"
+                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold px-8 py-6 text-lg shadow-lg"
+                onClick={() => navigate("/register")}
+                data-testid="btn-benefits-cta"
+              >
+                <Sparkles className="mr-2 h-5 w-5" />
+                Şimdi Başla - Ücretsiz
+              </Button>
+            </div>
+            <div>
+              <div className="grid gap-4">
+                {benefits.map((benefit, index) => (
+                  <div 
+                    key={index}
+                    className="flex items-center p-5 bg-white rounded-2xl border-2 border-gray-200 hover:border-purple-200 hover:shadow-lg transition-all duration-300"
+                  >
+                    <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                      <CheckCircle2 className="w-6 h-6 text-white" />
+                    </div>
+                    <span className="text-lg font-medium text-gray-800">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white" data-testid="testimonials-section">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 px-4 py-2 text-sm bg-yellow-100 text-yellow-700 border-0">
+              <Star className="w-4 h-4 mr-2" />
+              Başarı hikayeleri
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Binlerce Öğrenci Neuron Spark ile Başardı
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Sen de onlardan biri olabilirsin
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <Card 
+                key={index}
+                className="border-2 border-gray-200 hover:border-yellow-200 hover:shadow-xl transition-all duration-300"
+                data-testid={`testimonial-card-${index}`}
+              >
+                <CardContent className="pt-8 pb-6 px-6">
+                  <div className="flex mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
+                    ))}
+                  </div>
+                  <p className="text-gray-700 mb-6 leading-relaxed italic">
+                    "{testimonial.content}"
+                  </p>
+                  <div className="border-t pt-4">
+                    <div className="font-bold text-gray-900">{testimonial.name}</div>
+                    <div className="text-sm text-gray-600">{testimonial.role}</div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 relative overflow-hidden" data-testid="final-cta-section">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-white rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            Başarı Hikayen Bugün Başlıyor
+          </h2>
+          <p className="text-xl md:text-2xl text-indigo-100 mb-10 leading-relaxed">
+            YKS'ye hazırlanan binlerce öğrenci gibi sen de Neuron Spark'ı kullan, 
+            hedefine daha organize ve motive bir şekilde ilerle.
+          </p>
           
-          <Button
-            size="lg"
-            variant="outline"
-            className="group w-full sm:w-auto text-base px-8 py-6 border border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-all duration-300 font-medium"
-            onClick={() => navigate("/login")}
-            data-testid="btn-login"
-          >
-            <LogIn className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-            Giriş Yap
-          </Button>
-        </div>
-      </div>
-
-      {/* Features - asymmetric spacing */}
-      <div className="grid md:grid-cols-3 gap-6 max-w-5xl mt-8 px-4">
-        <div 
-          className="group p-8 bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200/60 hover:border-indigo-200 transition-all duration-300 hover:-translate-y-1" 
-          data-testid="feature-card-program"
-        >
-          <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-indigo-200 transition-colors">
-            <Target className="w-6 h-6 text-indigo-600" />
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+            <Button
+              size="lg"
+              className="group w-full sm:w-auto text-lg px-12 py-8 bg-white hover:bg-gray-50 text-indigo-600 shadow-2xl hover:shadow-3xl transition-all duration-300 font-bold"
+              onClick={() => navigate("/register")}
+              data-testid="btn-final-cta"
+            >
+              <UserPlus className="mr-2 h-6 w-6 group-hover:scale-110 transition-transform" />
+              Hemen Ücretsiz Başla
+              <ArrowRight className="ml-2 h-6 w-6 group-hover:translate-x-1 transition-transform" />
+            </Button>
           </div>
-          <h3 className="font-semibold text-lg mb-2 text-gray-900">Kişisel Program</h3>
-          <p className="text-gray-600 text-sm leading-relaxed">
-            Hedeflerine uygun, kişiye özel çalışma programı oluştur.
-          </p>
-        </div>
 
-        <div 
-          className="group p-8 bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200/60 hover:border-indigo-200 transition-all duration-300 hover:-translate-y-1" 
-          data-testid="feature-card-rooms"
-        >
-          <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-indigo-200 transition-colors">
-            <Users className="w-6 h-6 text-indigo-600" />
+          <div className="flex flex-wrap justify-center items-center gap-6 text-indigo-100">
+            <div className="flex items-center">
+              <Shield className="w-5 h-5 mr-2" />
+              <span>%100 Güvenli</span>
+            </div>
+            <div className="flex items-center">
+              <CheckCircle2 className="w-5 h-5 mr-2" />
+              <span>Kredi kartı gerektirmez</span>
+            </div>
+            <div className="flex items-center">
+              <CheckCircle2 className="w-5 h-5 mr-2" />
+              <span>Anında kullanmaya başla</span>
+            </div>
           </div>
-          <h3 className="font-semibold text-lg mb-2 text-gray-900">Online Odalar</h3>
-          <p className="text-gray-600 text-sm leading-relaxed">
-            Arkadaşlarınla online odalarda birlikte çalış, motive ol.
-          </p>
         </div>
+      </section>
 
-        <div 
-          className="group p-8 bg-white/80 backdrop-blur-sm rounded-2xl border border-gray-200/60 hover:border-indigo-200 transition-all duration-300 hover:-translate-y-1" 
-          data-testid="feature-card-track"
-        >
-          <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-indigo-200 transition-colors">
-            <BarChart3 className="w-6 h-6 text-indigo-600" />
+      {/* Footer */}
+      <footer className="py-12 px-4 sm:px-6 lg:px-8 bg-gray-900 text-gray-300">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="flex items-center space-x-2 mb-4 md:mb-0">
+              <Brain className="h-8 w-8 text-indigo-400" />
+              <span className="text-2xl font-bold text-white">Neuron Spark</span>
+            </div>
+            <div className="text-center md:text-right">
+              <p className="text-sm">© 2024 Neuron Spark. Tüm hakları saklıdır.</p>
+              <p className="text-sm mt-1">YKS'ye hazırlananlar için tasarlandı ❤️</p>
+            </div>
           </div>
-          <h3 className="font-semibold text-lg mb-2 text-gray-900">İlerleme Takibi</h3>
-          <p className="text-gray-600 text-sm leading-relaxed">
-            Günlük hedeflerini takip et, başarılarını görselleştir.
-          </p>
         </div>
-      </div>
+      </footer>
     </div>
   );
 }
