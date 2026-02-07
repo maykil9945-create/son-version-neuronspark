@@ -642,6 +642,132 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* How It Works Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-50 to-blue-50" data-testid="how-it-works-section">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 px-4 py-2 text-sm bg-blue-100 text-blue-700 border-0">
+              <Zap className="w-4 h-4 mr-2" />
+              Çok kolay
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              3 Adımda Başla
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Karmaşık hiçbir şey yok. Dakikalar içinde çalışmaya başla.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+            <div className="text-center relative">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                1
+              </div>
+              <div className="pt-12 pb-6 px-6 bg-white rounded-3xl border-2 border-indigo-100 shadow-lg hover:shadow-xl transition-all duration-300 h-full">
+                <UserPlus className="w-16 h-16 text-indigo-600 mx-auto mb-6" />
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">Ücretsiz Kaydol</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Email adresinle saniyeler içinde hesap oluştur. Kredi kartı gerektirmez.
+                </p>
+              </div>
+            </div>
+
+            <div className="text-center relative">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                2
+              </div>
+              <div className="pt-12 pb-6 px-6 bg-white rounded-3xl border-2 border-purple-100 shadow-lg hover:shadow-xl transition-all duration-300 h-full">
+                <Target className="w-16 h-16 text-purple-600 mx-auto mb-6" />
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">Hedefini Belirle</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Hedef puanını ve mevcut seviyeni gir. Program otomatik oluşsun.
+                </p>
+              </div>
+            </div>
+
+            <div className="text-center relative">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gradient-to-br from-pink-500 to-red-500 rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                3
+              </div>
+              <div className="pt-12 pb-6 px-6 bg-white rounded-3xl border-2 border-pink-100 shadow-lg hover:shadow-xl transition-all duration-300 h-full">
+                <Sparkles className="w-16 h-16 text-pink-600 mx-auto mb-6" />
+                <h3 className="text-2xl font-bold text-gray-900 mb-3">Çalışmaya Başla</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Hepsi bu! Artık odaklanıp çalışabilirsin. Geri kalanı bizde.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center mt-16">
+            <Button
+              size="lg"
+              className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold px-10 py-7 text-lg shadow-lg"
+              onClick={() => navigate("/register")}
+              data-testid="btn-how-it-works-cta"
+            >
+              <UserPlus className="mr-2 h-5 w-5" />
+              Hemen Başla - Ücretsiz
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white" data-testid="faq-section">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge className="mb-4 px-4 py-2 text-sm bg-indigo-100 text-indigo-700 border-0">
+              <MessageSquare className="w-4 h-4 mr-2" />
+              Sıkça sorulan sorular
+            </Badge>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Aklına Takılanlar
+            </h2>
+            <p className="text-xl text-gray-600">
+              En çok merak edilen soruları yanıtladık
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, index) => (
+              <Card 
+                key={index}
+                className="border-2 border-gray-200 hover:border-indigo-200 transition-colors"
+                data-testid={`faq-card-${index}`}
+              >
+                <CardContent className="pt-6 pb-6 px-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-start">
+                    <CheckCircle2 className="w-6 h-6 text-indigo-600 mr-3 mt-0.5 flex-shrink-0" />
+                    {faq.question}
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed ml-9">
+                    {faq.answer}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center mt-12 p-8 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-3xl border-2 border-indigo-100">
+            <h3 className="text-2xl font-bold text-gray-900 mb-3">
+              Başka sorun mu var?
+            </h3>
+            <p className="text-gray-600 mb-6">
+              Kayıt olduktan sonra destek ekibimize dilediğin zaman ulaşabilirsin.
+            </p>
+            <Button
+              className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
+              onClick={() => navigate("/register")}
+              data-testid="btn-faq-cta"
+            >
+              Hemen Başla
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* Final CTA Section */}
       <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 relative overflow-hidden" data-testid="final-cta-section">
         <div className="absolute inset-0 opacity-10">
