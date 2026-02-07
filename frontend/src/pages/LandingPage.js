@@ -930,48 +930,85 @@ export default function LandingPage() {
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 relative overflow-hidden" data-testid="final-cta-section">
+      <section className="py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 relative overflow-hidden" data-testid="final-cta-section">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-white rounded-full blur-3xl"></div>
+          <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-white rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
         </div>
         
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Başarı Hikayen Bugün Başlıyor
+        <div className="max-w-5xl mx-auto text-center relative z-10">
+          <Badge className="mb-6 px-6 py-3 text-base bg-white/20 text-white border-2 border-white/30 backdrop-blur-sm hover:bg-white/30 transition-colors">
+            <Sparkles className="w-5 h-5 mr-2" />
+            Binlerce öğrenci zaten başladı
+          </Badge>
+          
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight">
+            Başarı Hikayen <span className="block mt-2">Bugün Başlıyor</span>
           </h2>
-          <p className="text-xl md:text-2xl text-indigo-100 mb-10 leading-relaxed">
+          
+          <p className="text-xl sm:text-2xl md:text-3xl text-white/90 mb-12 leading-relaxed max-w-4xl mx-auto font-medium">
             YKS'ye hazırlanan binlerce öğrenci gibi sen de Neuron Spark'ı kullan, 
-            hedefine daha organize ve motive bir şekilde ilerle.
+            hedefine <span className="font-bold text-white">daha organize</span> ve <span className="font-bold text-white">motive</span> bir şekilde ilerle.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+          <div className="flex flex-col sm:flex-row gap-5 justify-center items-center mb-16">
             <Button
               size="lg"
-              className="group w-full sm:w-auto text-lg px-12 py-8 bg-white hover:bg-gray-50 text-indigo-600 shadow-2xl hover:shadow-3xl transition-all duration-300 font-bold"
+              className="group w-full sm:w-auto text-xl px-14 py-9 bg-white hover:bg-gray-50 text-indigo-600 shadow-2xl hover:shadow-3xl transition-all duration-300 font-bold hover:scale-110"
               onClick={() => navigate("/register")}
               data-testid="btn-final-cta"
             >
-              <UserPlus className="mr-2 h-6 w-6 group-hover:scale-110 transition-transform" />
+              <UserPlus className="mr-3 h-7 w-7 group-hover:scale-110 transition-transform" />
               Hemen Ücretsiz Başla
-              <ArrowRight className="ml-2 h-6 w-6 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="ml-3 h-7 w-7 group-hover:translate-x-2 transition-transform" />
             </Button>
           </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-6 text-indigo-100">
-            <div className="flex items-center">
-              <Shield className="w-5 h-5 mr-2" />
-              <span>%100 Güvenli</span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-12">
+            <div className="flex flex-col items-center p-6 bg-white/10 backdrop-blur-sm rounded-2xl border-2 border-white/20">
+              <Shield className="w-10 h-10 text-white mb-3" />
+              <span className="text-white font-semibold text-lg">%100 Güvenli</span>
+              <span className="text-white/80 text-sm mt-1">SSL sertifikalı</span>
             </div>
-            <div className="flex items-center">
-              <CheckCircle2 className="w-5 h-5 mr-2" />
-              <span>Kredi kartı gerektirmez</span>
+            <div className="flex flex-col items-center p-6 bg-white/10 backdrop-blur-sm rounded-2xl border-2 border-white/20">
+              <CheckCircle2 className="w-10 h-10 text-white mb-3" />
+              <span className="text-white font-semibold text-lg">Kredi Kartı Yok</span>
+              <span className="text-white/80 text-sm mt-1">Hiçbir ücret yok</span>
             </div>
-            <div className="flex items-center">
-              <CheckCircle2 className="w-5 h-5 mr-2" />
-              <span>Anında kullanmaya başla</span>
+            <div className="flex flex-col items-center p-6 bg-white/10 backdrop-blur-sm rounded-2xl border-2 border-white/20">
+              <Zap className="w-10 h-10 text-white mb-3" />
+              <span className="text-white font-semibold text-lg">Anında Başla</span>
+              <span className="text-white/80 text-sm mt-1">2 dakikada hazır</span>
             </div>
           </div>
+
+          <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 border-2 border-white/20 max-w-3xl mx-auto">
+            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+              🎯 2024-2025 YKS'ye Özel
+            </h3>
+            <p className="text-lg md:text-xl text-white/90 mb-6">
+              Şu anda kayıt olan öğrenciler, <span className="font-bold text-white">tüm premium özelliklere</span> ücretsiz erişim kazanıyor!
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 text-white/90 text-sm md:text-base">
+              <div className="flex items-center">
+                <CheckCircle2 className="w-5 h-5 mr-2 text-green-300" />
+                <span>Sınırsız çalışma odası</span>
+              </div>
+              <div className="flex items-center">
+                <CheckCircle2 className="w-5 h-5 mr-2 text-green-300" />
+                <span>Gelişmiş istatistikler</span>
+              </div>
+              <div className="flex items-center">
+                <CheckCircle2 className="w-5 h-5 mr-2 text-green-300" />
+                <span>Öncelikli destek</span>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-white/80 text-lg mt-12 font-medium">
+            Daha ne bekliyorsun? 🚀
+          </p>
         </div>
       </section>
 
